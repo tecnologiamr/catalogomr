@@ -1,0 +1,292 @@
+:root {
+  --bg-main: #fcfcfc;
+  --card-bg: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #666666;
+  --border-color: #eaeaea;
+  --accent: #25d366;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 20px;
+}
+
+header h1 {
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.subtitulo {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Controles: buscador y filtro */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+}
+
+.input-buscar,
+.select-categoria {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  color: var(--text-dark);
+}
+
+.input-buscar {
+  flex: 1 1 280px;
+}
+
+.select-categoria {
+  flex: 0 1 220px;
+  cursor: pointer;
+}
+
+.input-buscar:focus,
+.select-categoria:focus {
+  outline: none;
+  border-color: var(--text-dark);
+}
+
+/* Mensajes de estado */
+.estado-mensaje {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+  font-size: 1rem;
+}
+
+.estado-error {
+  color: #c0392b;
+}
+
+/* La cuadrícula responsiva */
+#catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* El diseño de cada tarjeta */
+.producto-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+}
+
+.img-container {
+  width: 100%;
+  height: 240px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Esto evita que la foto se recorte */
+}
+
+.info-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.producto-titulo {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: var(--text-dark);
+  flex-grow: 1;
+  line-height: 1.4;
+}
+
+.producto-precio {
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+/* Botón minimalista */
+.btn-detalles {
+  background-color: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--text-dark);
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.btn-detalles:hover {
+  background-color: var(--text-dark);
+  color: #fff;
+}
+
+/* ============================ */
+/* MODAL DE DETALLES */
+/* ============================ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background-color: #fff;
+  border-radius: 6px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.modal-cerrar:hover {
+  color: var(--text-dark);
+}
+
+.modal-img-container {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background-color: #fafafa;
+}
+
+.modal-img-container img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.modal-info {
+  flex: 1 1 280px;
+  padding: 30px 30px 30px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-info h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.3rem;
+}
+
+.modal-categoria {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 16px 0;
+}
+
+.modal-precio {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin: 0 0 16px 0;
+}
+
+.modal-descripcion {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.btn-whatsapp {
+  background-color: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  padding: 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: auto;
+  transition: background-color 0.2s;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1ebe57;
+}
+
+@media (max-width: 600px) {
+  .controles {
+    flex-direction: column;
+  }
+  .select-categoria {
+    flex: 1 1 auto;
+  }
+}

@@ -1,0 +1,15 @@
+table_name,column_name,data_type
+categorias,id,integer
+categorias,nombre,text
+categorias,created_at,timestamp with time zone
+productos,codigo,text
+productos,producto,text
+productos,cantidad,integer
+productos,precio_menudeo,numeric
+productos,precio_mayoreo,numeric
+productos,imagen_url,text
+productos,costo,numeric
+productos,precio_costo,numeric
+productos,fecha_registro,timestamp with time zone
+productos,categoria_id,integer
+productos,stock_minimo,integer
